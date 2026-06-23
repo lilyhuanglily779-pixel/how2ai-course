@@ -67,13 +67,13 @@
 |------|------|------------|------------|
 | Week 1 | 2/4 | Introduction to AI and AI research | AI 与 AI 研究导论 |
 | Week 2 | 2/11 | Data, structure, and information | 数据、结构与信息 |
-| Week 3 | 2/18 | Common model architectures | 常见模型架构 |
-| Week 4 | 2/25 | Learning and generalization | 学习与泛化 |
+| Week 3 | 2/18 | Common model architectures | 常见模型架构 ps架构重要的是微调来适应你的数据|
+| Week 4 | 2/25 | Learning and generalization | 学习与泛化 ps训练函数、选择合适的模型、泛化、应用到真实世界|
 
 #### Module 2: Foundations of Multimodal AI — 多模态 AI 基础
 | 周次 | 日期 | 主题（英文） | 主题（中文） |
 |------|------|------------|------------|
-| Week 5 | 3/4 | Multimodal connections and alignment | 多模态连接与对齐 |
+| Week 5 | 3/4 | Multimodal connections and alignment | 多模态连接与对齐 ps |
 | Week 6 | 3/11 | Multimodal interactions and fusion | 多模态交互与融合 |
 | Week 7 | 3/18 | Cross-modal transfer | 跨模态迁移 |
 | Week 8 | — | **No class (Spring Break)** | **无课（春假）** |
@@ -81,16 +81,16 @@
 #### Module 3: Large Models and Modern AI — 大模型与现代 AI
 | 周次 | 日期 | 主题（英文） | 主题（中文） |
 |------|------|------------|------------|
-| Week 9 | 4/1 | Pre-training, scaling, fine-tuning LLMs | 大语言模型的预训练、规模扩展与微调 |
+| Week 9 | 4/1 | Pre-training, scaling, fine-tuning LLMs | 大语言模型的预训练、规模扩展与微调 ps重点是模型微调到特定领域的最佳实践|
 | Week 10 | — | **No class (Member's Week)** | **无课（成员周）** |
 | Week 11 | 4/15 | Large multimodal models | 大型多模态模型 |
-| Week 12 | 4/22 | Modern generative AI | 现代生成式 AI |
+| Week 12 | 4/22 | Modern generative AI | 现代生成式 AI ps生成传感器数据、视频、音乐、艺术等|
 
 #### Module 4: Interactive AI — 交互式 AI
 | 周次 | 日期 | 主题（英文） | 主题（中文） |
 |------|------|------------|------------|
-| Week 13 | 4/29 | Multi-step reasoning | 多步推理 |
-| Week 14 | 5/6 | Interactive and embodied AI | 交互式与具身 AI |
+| Week 13 | 4/29 | Multi-step reasoning | 多步推理 ps通过多步骤与人类进行交互的AI系统|
+| Week 14 | 5/6 | Interactive and embodied AI | 交互式与具身 AI ps能够在真实世界中实际工作的AI，在现实世界中具有物理表现和体现|
 | Week 15 | 5/13 | Human-AI interaction and safety | 人机交互与 AI 安全 |
 
 ### 讨论课主题（周四）
