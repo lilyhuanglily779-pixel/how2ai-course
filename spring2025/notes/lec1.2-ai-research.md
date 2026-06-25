@@ -322,3 +322,196 @@
 3. 针对失败案例做错误分析：是组合性问题还是感知问题？
 4. 若走神经符号路线：设计显式推理步骤，对比隐式端到端的可解释性差距
 5. Midterm 报告复现结果 + 错误分析；Final 提出一个改进推理链的方法
+
+---
+
+## 附录 E：交互式智能体方向深度解析（Slide 14）
+
+> "所以在推理方面，呃，出现了交互式代理。" —— Paul Liang
+
+### 核心动机
+
+> Grounding AI models in the web, computer, or other virtual worlds to help humans with digital tasks.
+> 将 AI 模型接地到网页、电脑或其他虚拟世界，帮助人类完成数字任务。
+
+"接地（Grounding）"是关键词——不是让模型在脑内推理，而是让它真正操作真实的网页、工具、API。本方向是 AI Reasoning 的自然延伸：从"想清楚"到"做出来"。
+
+### 四大挑战详解
+
+| 挑战 | 深入理解 |
+|------|---------|
+| Web 视觉理解 ≠ 自然图像理解 | 网页截图中的按钮、文本框、表格、图标是人工设计的 UI 元素，与自然场景图像有本质区别——现有视觉模型在此普遍表现差 |
+| 指令接地于网页图像、工具与 API | 任务指令需映射到具体 UI 操作或 API 调用，语言理解必须与视觉/工具执行紧密绑定，这本身就是一个对齐难题 |
+| 寻求人类澄清（人在环路） | 任务执行中遇到歧义时，智能体需知道"何时该问人"而非盲目执行——这是当前 Agent 最薄弱的能力之一 |
+| 环境搜索与规划 | 多步骤任务需要规划：探索可能的操作路径、回溯失败步骤、权衡不同策略，本质是在动态环境中做序贯决策 |
+
+**关键洞察**：Interactive Agents 与 AI Reasoning 的核心区别——推理是"想清楚"，Agent 是"做出来"。Agent 在真实环境中执行多步操作，失败代价更大，因此规划能力与人在环路缺一不可。
+
+### 推荐起点数据集
+
+| 资源 | 链接 | 说明 |
+|------|------|------|
+| WebArena | [arxiv.org/pdf/2307.13854.pdf](https://arxiv.org/pdf/2307.13854.pdf) | 真实网页任务 benchmark（购物、操作表格等） |
+| AgentBench | [arxiv.org/pdf/2308.03688.pdf](https://arxiv.org/pdf/2308.03688.pdf) | 多环境 Agent 综合评测框架 |
+| ToolFormer | [arxiv.org/abs/2302.04761](https://arxiv.org/abs/2302.04761) | 模型自主学习调用外部工具 |
+| SeeAct | [osu-nlp-group.github.io/SeeAct/](https://osu-nlp-group.github.io/SeeAct/) | 视觉接地的网页操作 Agent |
+
+### 选择此方向的项目建议
+
+1. 从 WebArena 或 AgentBench 中选一个子任务，用现有 LLM 测出 baseline
+2. 分析失败案例：是视觉理解失败、指令解析失败，还是规划步骤出错？
+3. 针对最主要的失败类型引入改进（如加入 SeeAct 的视觉接地策略）
+4. 设计一个简单的人在环路机制：让模型在不确定时主动提问
+5. Midterm 报告 baseline + 错误分析；Final 提出改进 Agent 规划或接地能力的方案
+
+---
+
+## 附录 F：具身与有形 AI 方向深度解析（Slide 15）
+
+### 核心动机
+
+> Building tangible and embodied AI systems that help humans in physical tasks.
+> 构建能帮助人类完成**物理任务**的有形、具身 AI 系统。
+
+与 Interactive Agents 操作虚拟世界不同，本方向的 AI 必须在**物理世界**中感知、推理、执行——机器人手臂、家庭服务机器人等都是典型场景。
+
+### 四大挑战详解
+
+| 挑战 | 深入理解 |
+|------|---------|
+| 感知-推理-交互闭环（Perception, reasoning, and interaction） | 三者必须紧密耦合：感知输入驱动推理，推理结果指导动作，动作结果反馈给感知——任何一环断裂系统即失效 |
+| 连接感知与执行（Connecting sensing and actuation） | 传感器数据（视觉、触觉、IMU）到电机指令之间存在巨大的"感知-动作鸿沟"，如何建立可靠映射是核心挑战 |
+| 硬件部署效率（Efficient models on hardware） | 机器人硬件算力有限，需在毫秒级完成推理；大模型必须经量化/蒸馏/剪枝才能上机运行 |
+| 世界模型（Understanding influence of actions on the world） | AI 需理解"做了这个动作，世界会怎么变"——世界模型是长程规划的基础，也是当前最难攻克的挑战 |
+
+**关键洞察**：本方向最独特的挑战是**世界模型**——Interactive Agents 只需理解界面状态，而具身 AI 需预测物理世界的因果关系（推一个杯子会怎样？抓取力度不够会发生什么？）。这使具身 AI 比纯软件 Agent 难度高一个数量级。
+
+### 推荐起点数据集
+
+| 资源 | 链接 | 说明 |
+|------|------|------|
+| Virtual Home | [virtual-home.org/paper/virtualhome.pdf](http://virtual-home.org/paper/virtualhome.pdf) | 家庭场景具身任务模拟环境 |
+| Habitat 3.0 | [ai.meta.com/static-resource/habitat3](https://ai.meta.com/static-resource/habitat3) | Meta 的具身 AI 仿真平台 |
+| RoboThor | [ai2thor.allenai.org/robothor](https://ai2thor.allenai.org/robothor) | AllenAI 的室内导航机器人环境 |
+| LangSuite-E | [github.com/bigai-nlco/langsuite](https://github.com/bigai-nlco/langsuite) | 语言引导的具身任务套件 |
+| Language models and world models | [arxiv.org/pdf/2305.10626.pdf](https://arxiv.org/pdf/2305.10626.pdf) | LLM 作为世界模型的综述性论文 |
+
+### 选择此方向的项目建议
+
+1. 从 Virtual Home 或 RoboThor 选一个室内导航/操作子任务，跑通基础 pipeline
+2. 分析失败案例：是感知失败、规划失败，还是执行精度不足？
+3. 引入语言模型辅助任务规划（参考 LangSuite-E），对比纯强化学习 baseline
+4. 尝试构建一个轻量世界模型：预测动作执行后的环境状态变化
+5. Midterm 报告感知-执行 baseline；Final 提出世界模型或语言接地的改进方案
+
+---
+
+## 附录 G：社会智能 AI 方向深度解析（Slide 16）
+
+### 核心动机
+
+> Building AI that can understand and interact with humans in social situations.
+> 构建能在社交场景中理解并与人类交互的 AI。
+
+### 三大挑战详解
+
+| 挑战 | 深入理解 |
+|------|---------|
+| 社交互动、推理与常识（Social interaction, reasoning, commonsense） | 社交场景依赖大量隐性常识：谁在说谎、谁在讨好、发言时机的拿捏——这些规则从未被明确写下来，但人类天然理解，AI 却难以习得 |
+| 长期社交关系建模（Building relationships over months and years） | AI 需要跨会话记忆用户偏好、情绪变化、关系动态——不是一次对话，而是数月乃至数年的持续社交关系 |
+| 心智理论与多方社交（Theory-of-Mind & multi-party interactions） | Theory-of-Mind（ToM）：理解"他人相信什么、知道什么、想要什么"；多方社交进一步要求同时追踪多个参与者的心理状态 |
+
+**关键洞察**：ToM 是本方向的核心难题——人类 4 岁就能掌握，但当前最强 LLM 在精细 ToM 任务上仍会系统性失败。Multimodal WereWolf 数据集用多方狼人杀推理来测试 ToM，是本方向切入点中最有创意的一个。
+
+### 推荐起点数据集
+
+| 资源 | 链接 | 说明 |
+|------|------|------|
+| Multimodal WereWolf | [persuasion-deductiongame.socialai-data.org](https://persuasion-deductiongame.socialai-data.org/) | 多方社交推理游戏数据集（狼人杀场景） |
+| Ego4D | [arxiv.org/abs/2110.07058](https://arxiv.org/abs/2110.07058) | 第一人称视角大规模社交场景视频 |
+| MMToM-QA | [openreview.net/pdf?id=jbLM1yvxaL](https://openreview.net/pdf?id=jbLM1yvxaL) | 多模态心智理论问答 benchmark |
+| 11866 Artificial Social Intelligence | [cmu-multicomp-lab.github.io/asi-course/spring2023/](https://cmu-multicomp-lab.github.io/asi-course/spring2023/) | CMU 社会智能 AI 课程（含完整资料） |
+
+### 选择此方向的项目建议
+
+1. 从 MMToM-QA 或 Multimodal WereWolf 选一个子任务，测出现有 LLM 的 ToM baseline
+2. 分析失败案例：模型是缺少常识、无法追踪多方状态，还是跨时序记忆断裂？
+3. 引入显式心理状态追踪模块（如 belief state tracking），对比端到端基线
+4. 结合 Ego4D 第一人称视频，探索多模态社交信号（表情 + 语音 + 肢体）的融合
+5. Midterm 报告 ToM baseline + 失败分析；Final 提出改善多方社交推理的方法
+
+---
+
+## 附录 H：人机交互方向深度解析（Slide 17）
+
+### 核心动机（三个根本问题）
+
+> - What is the right medium for human-AI interaction?（交互媒介是什么？）
+> - How can we really trust AI?（如何真正信任 AI？）
+> - How do we enable collaboration and synergy?（如何实现协作与协同增效？）
+
+### 三大挑战详解
+
+| 挑战 | 深入理解 |
+|------|---------|
+| 不确定性建模与传达（Modeling & conveying uncertainty） | AI 对自己的输出有多大把握？如何将这种不确定性以文本、视觉、跨模态等方式准确传达给用户？表达不当会导致过度信任或过度怀疑 |
+| 人在环路与多模态反馈学习（Human-in-the-loop & feedback） | 何时该向人类寻求澄清？人类反馈形式多样（语言、手势、纠正操作），AI 需要从所有模态的反馈中持续学习改进 |
+| 新交互媒介与超越模仿的任务（New mediums & collaboration） | 不能只把 AI 做成"更快的人"——需要探索 AI 独有的交互形式，发现人机协作能完成而单独任何一方无法完成的新任务 |
+
+**关键洞察**：本方向核心哲学是**协同增效（synergy）**，不是 AI 替代人，而是 1+1>2。"New tasks beyond imitating humans" 点明未来方向：AI 应与人类互补，开拓人机协作独有的可能性空间，而非单纯模仿人类。
+
+### 推荐起点数据集
+
+| 资源 | 链接 | 说明 |
+|------|------|------|
+| MMHal-Bench | [arxiv.org/pdf/2309.14525.pdf](https://arxiv.org/pdf/2309.14525.pdf) | 多模态 LLM 对齐评测（幻觉检测） |
+| HACL | [arxiv.org/pdf/2312.06968.pdf](https://arxiv.org/pdf/2312.06968.pdf) | 幻觉感知对比学习（hallucination + LLM） |
+
+### 选择此方向的项目建议
+
+1. 从 MMHal-Bench 出发，测出现有多模态 LLM 在幻觉任务上的 baseline
+2. 分析失败案例：是模型不确定性过高、表达不当，还是根本无法感知自身错误？
+3. 设计一个不确定性传达机制（如置信度分数、拒绝回答策略），对比有无该机制的用户信任度
+4. 尝试构建一个简单的人在环路 pipeline：模型主动标记低置信输出并请求人类确认
+5. Midterm 报告幻觉 baseline + 不确定性分析；Final 提出改善人机信任与协作的方法
+
+---
+
+## 附录 I：AI 伦理与安全方向深度解析（Slide 18）
+
+> "最后，伦理和安全，对吧？" —— Paul Liang
+
+### 核心动机
+
+> Large AI models can emit unsafe text content, generate or retrieve biased images.
+> 大型 AI 模型可能输出不安全的文本内容，生成或检索带有偏见的图像。
+
+### 三大挑战详解
+
+| 挑战 | 深入理解 |
+|------|---------|
+| 偏见分类（Taxonomizing types of biases） | 偏见存在于文本、视觉、音频、生成内容等多种形态，首先需建立系统性分类体系——连"什么算偏见"都没共识，何谈消除 |
+| 偏见溯源与训练放大（Tracing biases to pretraining data） | 偏见源自预训练数据，但经训练、微调后会被**放大**——模型不只是复制数据偏见，而是成倍扩大它，溯源难度极高 |
+| 偏见缓解与对齐（Mitigating biases & aligning to human preferences） | 如何在保留模型能力的同时去除有害偏见？RLHF 是当前主流方案，但其局限（奖励黑客、对齐税）尚未解决 |
+
+**关键洞察**：本方向研究路径清晰——"文本公平性已有大量积累 → 如何扩展到多模态？"这是一条低风险、可落地的切入线：复用成熟的文本公平性方法，迁移到图像描述（captioning）、图像生成等新场景。
+
+### 推荐起点
+
+| 方向 | 说明 |
+|------|------|
+| RLHF 改进 | 更好的对齐方法 + 更多样的人类反馈界面设计 |
+| LLM 公平性 → 多模态扩展 | 复用已有文本公平性工作，迁移到视觉语言模型 |
+| 偏见缓解任务 | 文本生成、图像描述、图像生成三类场景的偏见检测与缓解 |
+
+### 选择此方向的项目建议
+
+1. 选定一个具体偏见场景（如图像生成中的职业-性别刻板印象），构建评测集
+2. 用现有模型测出偏见 baseline，量化偏见程度
+3. 复用文本公平性方法（如反事实数据增强），尝试迁移到多模态场景
+4. 对比 RLHF / 数据层面 / 推理层面三类缓解策略的效果
+5. Midterm 报告偏见量化结果；Final 提出一个可迁移的多模态去偏方法
+
+---
+
+> **附录小结**：附录 B～I 共覆盖讲师提出的 **8 大研究方向**——新模态 AI、传感器数据 AI、AI 推理、交互式智能体、具身与有形 AI、社会智能 AI、人机交互、伦理与安全。每个方向均含核心动机、挑战详解、推荐数据集与 5 步项目建议，可作为选题速查手册。
